@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friend Forever 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:#fff;
+  width:340px;
+  padding:30px 25px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  cursor:pointer;
+  position:relative;
+  z-index:2;
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  color:#ff8fab;
+  font-size:26px;
+  margin:0;
+}
+
+.name{
+  font-size:24px;
+  color:#6c63ff;
+  margin-top:5px;
+}
+
+.tap{
+  margin-top:30px;
+  font-size:14px;
+  color:#888;
+  animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:1;}
+  50%{opacity:0.4;}
+}
+
+.message{
+  display:none;
+  margin-top:25px;
+  font-size:16px;
+  color:#444;
+  line-height:1.6;
+}
+
+#typing{
+  font-weight:600;
+  color:#ff8fab;
+  min-height:24px;
+}
+
+#signature{
+  margin-top:10px;
+  font-family:'Pacifico',cursive;
+  font-size:20px;
+  color:#6c63ff;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#6c63ff;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  display:none;
+  animation:heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+.fall{
+  position:absolute;
+  top:-30px;
+  font-size:22px;
+  animation:fall linear forwards;
+  z-index:1;
+}
+
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0);opacity:1;}
+  100%{transform:translateY(100vh) rotate(360deg);opacity:0;}
+}
+
+.yes-text{
+  display:none;
+  margin-top:20px;
+  font-family:'Pacifico',cursive;
+  font-size:22px;
+  color:#ff8fab;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" onclick="reveal()">
+  <h1>Hey Bestie 💛</h1>
+  <div class="name">Pankhi ✨</div>
+
+  <div class="message" id="msg">
+    Life is better, crazier,  
+    and happier with you in it 🌈  
+    <br><br>
+
+    <span id="typing"></span>
+    <div id="signature"></div>
+
+    <button id="yesBtn" onclick="celebrate(event)">DEAL 🤝💛</button>
+    <div class="yes-text" id="yesText">Best Friends Forever 🫶🎉</div>
+  </div>
+
+  <div class="tap" id="tapText">💛 Tap to reveal 💛</div>
+</div>
+
+<script>
+const text = "Will you be my best friend forever? 🫶✨";
+const sign = "— Tulon ✍️";
+let i = 0, j = 0;
+
+function typeText(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 80);
+  } else {
+    typeSignature();
+  }
+}
+
+function typeSignature(){
+  if(j < sign.length){
+    document.getElementById("signature").innerHTML += sign.charAt(j);
+    j++;
+    setTimeout(typeSignature, 100);
+  } else {
+    document.getElementById("yesBtn").style.display="inline-block";
+  }
+}
+
+function reveal(){
+  document.getElementById("msg").style.display="block";
+  document.getElementById("tapText").style.display="none";
+  typeText();
+  rain();
+}
+
+function rain(){
+  const items=["🎉","💛","✨","🌈"];
+  for(let k=0;k<40;k++){
+    let d=document.createElement("div");
+    d.className="fall";
+    d.innerHTML=items[Math.floor(Math.random()*items.length)];
+    d.style.left=Math.random()*window.innerWidth+"px";
+    d.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),6000);
+  }
+}
+
+function celebrate(e){
+  e.stopPropagation();
+  document.getElementById("yesText").style.display="block";
+  rain();
+}
+</script>
+
+</body>
+</html>
